@@ -76,7 +76,7 @@ export function Hero() {
             </div>
             <div className="text-left">
               <p className="text-xs font-semibold">New Booking</p>
-              <p className="text-[10px] text-muted-foreground">Hair Spa · 4:30 PM</p>
+              <p className="text-[10px] text-muted-foreground">Hair Spa </p>
             </div>
           </div>
 
