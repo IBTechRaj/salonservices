@@ -1,14 +1,28 @@
+# services:
+#   - type: web
+#     name: groomwell-digital
+#     runtime: node
+#     plan: free
+#     buildCommand: npm install && npm run build
+#     startCommand: node .output/server/index.mjs
+#     envVars:
+#       - key: NODE_VERSION
+#         value: 20.11.1
+#       - key: NODE_ENV
+#         value: production
+#       - key: PORT
+#         value: 10000
+
 services:
   - type: web
     name: groomwell-digital
-    runtime: node
-    plan: free
-    buildCommand: npm install && npm run build
-    startCommand: node .output/server/index.mjs
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./.output/public
     envVars:
       - key: NODE_VERSION
-        value: 20.11.1
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: 10000
+        value: 22.12.0
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
