@@ -15,7 +15,7 @@
 
 services:
   - type: web
-    name: groomwell-digital
+    name: groomwell-services
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./.output/public
